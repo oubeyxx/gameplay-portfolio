@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15121d">
+  <meta name="description" content="Oubey Jelloul's archived Unreal Engine 5 village prototype, with original viewport captures, a procedural build excerpt and a lighting investigation.">
+  <title>Italian Village · Oubey Jelloul</title>
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    .village-intro { max-width: 51rem; }
+    .village-page .village-views { margin: 2rem 0 clamp(2.5rem, 6vw, 5rem); padding: 0; border: 0; min-width: 0; }
+    .village-views legend { font-size: 1rem; font-weight: 650; margin: 0 0 .7rem; padding: 0; }
+    .village-views .view-choice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .village-views label { display: inline-flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; margin: 0 .35rem .9rem 0; padding: .4rem 1rem; border: 1px solid currentColor; cursor: pointer; font-size: .9rem; font-weight: 650; }
+    .village-views .view-choice:checked + label { background: #edd1a5; color: #241825; border-color: #edd1a5; }
+    .village-views .view-choice:focus-visible + label { outline: 3px solid #dc8e57; outline-offset: 3px; }
+    .village-views figure { margin: 0; }
+    .village-views figure img { display: block; width: 100%; height: auto; background: #000; }
+    .village-views figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem 1.2rem; padding: .85rem 0; font-size: .95rem; }
+    .village-views figcaption a { white-space: nowrap; text-underline-offset: .2em; }
+    #unlit:checked ~ .lit-capture, #lit:checked ~ .unlit-capture { display: none; }
+    .village-page .village-notes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.6rem,4vw,4rem); align-items: start; }
+    .village-page .village-notes > section { min-width: 0; }
+    .village-page .village-code { font-size: .875rem; overflow-x: auto; padding: 1.1rem; border-left: 3px solid #d58b57; color: #f6e7da; background: #211d29; line-height: 1.7; }
+    .village-file { font-size: .875rem; opacity: .85; }
+    @media (max-width: 49rem) { .village-page .village-notes { grid-template-columns: 1fr; } }
+    @media print { .village-views .view-choice, .village-views label { display: none; } .village-views figure { display: block !important; break-inside: avoid; } }
+  </style>
+</head>
+<body class="case-page village-page">
+  <header class="mast shell">
+    <a class="brand" href="./"><span class="monogram" aria-hidden="true">OJ</span> Oubey Jelloul</a>
+    <nav aria-label="Main navigation"><a href="./#projects">Back to projects</a></nav>
+  </header>
+  <main class="shell case-body">
+    <div class="village-intro">
+      <p class="case-kicker">Unreal Engine 5.7.4 · August 2026</p>
+      <h1>Italian Village</h1>
+      <p class="case-lead">Four houses around a market square, a stone well and a small horned creature. I chose the setting and creature for this prototype, tested the scene and reported a black viewport. The scene-building scripts and debugging work used AI assistance.</p>
+    </div>
+
+    <fieldset class="village-views">
+      <legend>Compare the original editor captures</legend>
+      <input class="view-choice" type="radio" name="village-viewport" id="unlit" checked>
+      <label for="unlit">Unlit view</label>
+      <input class="view-choice" type="radio" name="village-viewport" id="lit">
+      <label for="lit">Lit view</label>
+      <figure class="unlit-capture">
+        <img src="./media/village-unlit.jpg" width="2742" height="1222" alt="Unlit Unreal viewport showing flat peach houses and terracotta roofs framing a plaza, with trees, a well and a pale creature in the foreground.">
+        <figcaption><span>Unlit reveals the blockout and its material colors.</span><a href="./media/village-unlit.jpg">Open full-size capture</a></figcaption>
+      </figure>
+      <figure class="lit-capture">
+        <img src="./media/village-lit.jpg" width="2742" height="1222" alt="The Lit viewport appears almost black. Yellow selection outlines trace two houses and part of the plaza, while the editor gizmos remain visible.">
+        <figcaption><span>In Lit mode, the surfaces disappear into black. Selection outlines remain visible.</span><a href="./media/village-lit.jpg">Open full-size capture</a></figcaption>
+      </figure>
+    </fieldset>
+
+    <div class="village-notes">
+      <section aria-labelledby="building">
+        <h2 id="building">Building the square</h2>
+        <p>The Python build script places each house from the same set of pieces. One cube forms the body, two tilted slabs make the roof, and thin meshes mark the door and windows. Changing the position and plaster material gives each corner its own house.</p>
+        <pre class="village-code" aria-label="Four house placements from the archived build script"><code>house("HouseNW_", -1050, 950, mats["plaster"])
+house("HouseNE_", 1050, 950, mats["cream"])
+house("HouseSW_", -1050, -850, mats["cream"])
+house("HouseSE_", 1050, -850, mats["plaster"])</code></pre>
+        <p class="mono village-file">Excerpt from build_village_typed.py</p>
+        <p>Two market stalls and the well fill the square. Chamfered blocks form the creature's body and head. Pairs of tilted cylinders give it horns.</p>
+      </section>
+      <section aria-labelledby="diagnosis">
+        <h2 id="diagnosis">Tracing the black viewport</h2>
+        <p>The first question was whether the scene had loaded. Switching the viewport to Unlit exposed the houses, trees and plaza. Returning to Lit left the selected actors outlined against a nearly black frame. The geometry was present in both captures.</p>
+        <p>The build script requests a directional light, a skylight and fog. The captures establish the rendering symptom. They leave the effective light settings and exposure as open questions.</p>
+        <h3>Remaining checks</h3>
+        <p>Lighting and player collision are unresolved. A follow-up test would compare one neutral mesh under a known light and fixed exposure, then start the player in the plaza and inspect floor collision in Play in Editor.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="shell foot"><span>Oubey Jelloul</span> <a href="./#projects">All projects</a></footer>
+</body>
+</html>

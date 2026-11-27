@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Oubey Jelloul’s game development portfolio. Explore an Unreal Engine environment, a Unity audio game, and a tested C++ gameplay system.">
+  <title>Oubey Jelloul | Gameplay portfolio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="gate-scene.css">
+  <script src="gate-scene.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell">
+    <a class="brand" href="#top"><span class="monogram" aria-hidden="true">OJ</span> Oubey Jelloul</a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#notes">Technical notes</a><a href="#about">About</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><i aria-hidden="true"></i> Game development portfolio</p>
+        <h1 id="hero-title">Gameplay<br><em>systems.</em></h1>
+        <p class="hero-summary">I’m Oubey Jelloul. I prototype games in Unreal Engine and Unity. Here are three systems you can explore, from a village blockout to a puzzle that fits in two switches.</p>
+        <div class="hero-actions"><a class="button" href="#projects">Explore projects</a><a class="text-link" href="sample/energy-gate.zip" download>Download C++ sample</a></div>
+      </div>
+      <div class="hero-demo">
+        <div class="demo-cap"><span><span class="demo-symbol" aria-hidden="true">✦</span> Energy Gate</span><span class="mono">Browser simulation</span></div>
+        <gate-scene><p class="fallback">Charge two different sockets to unlock the gate. <a href="#notes">Read the gameplay logic</a>.</p></gate-scene>
+      </div>
+    </section>
+    <section class="projects band" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="kicker">Project archive</p><h2 id="projects-title">Selected projects</h2></div><p class="heading-aside">Original prototypes in Unreal Engine and Unity.</p></div>
+        <div class="project-grid">
+          <a class="project-card" href="italian-village.html">
+            <div class="project-art village"><img src="media/village-unlit.jpg" loading="lazy" alt="Unlit Unreal Editor view of the village blockout, showing roofs, cypress trees and a central square"></div>
+            <div class="project-info"><p class="meta">Unreal Engine 5.7 <span>/</span> Environment</p><h3>Italian Village</h3><p>A third-person level blockout and a lighting bug that left a built scene almost black.</p><span class="case-link">View case study</span></div>
+          </a>
+          <a class="project-card" href="echoworld.html">
+            <div class="project-art sound" aria-hidden="true"><div class="sound-frame"><div class="sound-meta"><b>EchoWorld</b><span>AUDIO LAB</span></div><div id="waveform" class="waveform"></div><div class="sound-scale"><span>Reference signal</span><span>Time</span></div></div></div>
+            <div class="project-info"><p class="meta">Unity <span>/</span> Gameplay &amp; audio</p><h3>EchoWorld</h3><p>A pass-the-phone sound game. How should a scoring system judge a player’s imitation?</p><span class="case-link">View case study</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="engineering shell" id="notes" aria-labelledby="notes-title">
+      <div class="notes-intro"><p class="kicker">Unreal Engine 5 · C++</p><h2 id="notes-title">Inside <br>Energy Gate</h2><p>A new, AI-assisted sample for this portfolio. Try both sockets in the browser, then inspect the same rule in a Blueprint-accessible C++ component.</p><a class="button button-dark" href="sample/energy-gate.zip" download>Download plugin source</a></div>
+      <div class="review-stack">
+        <details open><summary>Gameplay rule <span class="fold" aria-hidden="true"></span></summary><div class="detail"><p>Each socket remembers its own charge. The door opens when A and B are both charged, in either order. Reset clears both sockets.</p><pre><code><span class="code-accent">bool</span> IsUnlocked() const
+{
+    return bChargedA &amp;&amp; bChargedB;
+}</code></pre></div></details>
+        <details><summary>Debugging duplicate overlaps <span class="fold" aria-hidden="true"></span></summary><div class="detail"><p>Charge A twice before touching B. A counter that increments on every overlap can open the door early. Storing a flag per socket keeps B empty and the gate closed. The second A produces no change event.</p></div></details>
+        <details><summary>Blueprint wiring and performance <span class="fold" aria-hidden="true"></span></summary><div class="detail"><p>A player overlap calls <code>ChargeSocket</code>. A Blueprint listening to <code>OnGateChanged</code> updates the lamps, door mesh, and collision from one snapshot. The component has ticking disabled. Its current state can also be read once at Begin Play to initialize the scene.</p></div></details>
+        <details><summary>Test results and verification <span class="fold" aria-hidden="true"></span></summary><div class="detail"><p>The shared C++ rules passed all 729 six-input sequences of A, B, and reset, covering 4,374 transitions. The test checks both socket flags, door state, and whether each input changed the result.</p><p>The download includes an Unreal automation test and Blueprint setup instructions. The plugin build and Blueprint wiring still need verification in Unreal Editor. The interactive scene above runs in JavaScript.</p></div></details>
+      </div>
+    </section>
+    <section class="about band" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid"><div><p class="kicker">Background</p><h2 id="about-title">About Oubey</h2></div><div class="about-copy"><p>I bring an operations and quality-control background to game prototyping. At Service Club Academy I introduced call tracking to help teams review quality and performance. At Amazon I coordinated onboarding and training across Germany, the Netherlands, and Austria.</p><p>I hold an MSc in Digital Management from Hochschule Fresenius. I work in English, German, French, and Arabic.</p></div></div>
+    </section>
+  </main>
+  <footer class="shell foot"><span>Oubey Jelloul</span><a href="#top">Back to top</a></footer>
+  <script>
+    const waveform = document.getElementById('waveform');
+    for (let index = 0; index < 68; index += 1) {
+      const bar = document.createElement('i');
+      const envelope = Math.pow(Math.sin(Math.PI * (index + 0.5) / 68), 0.8);
+      const oscillation = Math.abs(Math.sin(index * 0.39 + 0.004 * index * index));
+      bar.style.height = (6 + (18 + 70 * oscillation) * envelope) + '%';
+      waveform.appendChild(bar);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+gate-scene {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #f4f0fa;
+  background: #15121d;
+  font-family: inherit;
+  isolation: isolate;
+}
+
+gate-scene .gate-stage {
+  position: relative;
+  overflow: hidden;
+  background: #15121d;
+}
+
+gate-scene canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 860 / 500;
+  image-rendering: pixelated;
+}
+
+gate-scene .gate-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: .85rem clamp(.8rem, 2vw, 1.25rem);
+  border-top: 1px solid #3c3547;
+  background: #211d29;
+}
+
+gate-scene .gate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+gate-scene button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  border: 1px solid #685e74;
+  border-radius: 3px;
+  background: #322c3b;
+  color: #f5f1fa;
+  padding: .42rem .7rem;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+gate-scene button:hover {
+  background: #484052;
+  border-color: #a99cb7;
+}
+
+gate-scene button[data-touched="true"] {
+  color: #d9f9a4;
+  border-color: #7b8e5a;
+  background: #343b2b;
+}
+
+gate-scene button:focus-visible {
+  outline: 2px solid #d4fb92;
+  outline-offset: 3px;
+}
+
+gate-scene button[data-gate-action="reset"] {
+  border-color: transparent;
+  background: transparent;
+  color: #d2c9da;
+  padding-inline: .4rem;
+}
+
+gate-scene button[data-gate-action="reset"]:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+gate-scene .gate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: #e0d7e8;
+}
+
+gate-scene .gate-lights {
+  display: flex;
+  gap: 3px;
+}
+
+gate-scene .gate-lights i {
+  width: 6px;
+  height: 10px;
+  transform: skewX(-14deg);
+  background: #51485e;
+}
+
+gate-scene .gate-lights i[data-on="true"] {
+  background: #caf58b;
+}
+
+gate-scene .gate-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  gate-scene .gate-controls { gap: .45rem; }
+  gate-scene .gate-buttons { gap: .25rem; }
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12181b">
+  <title>EchoWorld | Oubey Jelloul</title>
+  <meta name="description" content="A Unity party-game prototype by Oubey Jelloul with AI-assisted development. Explore its sound-imitation loop, scoring experiments and Android play tests.">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    .echo-chart { background: #152323; color: #edf4e8; border: 1px solid #40514b; border-radius: .45rem; margin: 1.7rem 0; padding: clamp(1.1rem, 3.5vw, 2.5rem); }
+    .echo-chart figcaption { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 650; line-height: 1.25; }
+    .echo-chart p { color: #cedbd1; max-width: 65ch; margin: .5rem 0 1.4rem; }
+    .echo-chart ol { list-style: none; padding: 0; margin: 0; }
+    .echo-chart li { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(2rem, 3fr) 3.4rem; align-items: center; gap: .9rem; margin: .95rem 0; }
+    .echo-chart .track { display: block; height: .55rem; background: #364844; border-radius: 1rem; overflow: hidden; }
+    .echo-chart .track::after { content: ""; display: block; width: var(--score); height: 100%; background: #b3dc91; border-radius: inherit; }
+    .echo-chart .score { font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; text-align: right; }
+    .echo-chart .chart-note { font-size: .875rem; margin: 1.25rem 0 0; }
+    .echo-chart .audio-intro { margin: 1.5rem 0 .55rem; font-size: .95rem; }
+    .chirp-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .chirp-controls button { appearance: none; color: #edf4e8; background: #253530; border: 1px solid #7e9489; border-radius: .3rem; padding: .55rem .85rem; min-height: 2.75rem; font: inherit; font-size: .9rem; cursor: pointer; }
+    .chirp-controls button:hover { background: #364a40; }
+    .chirp-controls button:focus-visible { outline: .15rem solid #c4eeaa; outline-offset: .15rem; }
+    .chirp-controls span { font-size: .85rem; color: #d5dfd6; }
+    @media (max-width: 32rem) {
+      .echo-chart li { grid-template-columns: 1fr auto; gap: .35rem; }
+      .echo-chart .track { grid-row: 2; grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body class="case-page">
+  <header class="mast shell">
+    <a class="brand" href="./"><span class="monogram" aria-hidden="true">OJ</span> Oubey Jelloul</a>
+    <nav aria-label="Portfolio navigation"><a href="./#projects">All projects</a></nav>
+  </header>
+  <main class="shell case-body">
+    <p class="case-kicker">Unity 6 · C# · Android prototype</p>
+    <h1>EchoWorld</h1>
+    <p class="case-lead">A pass-the-phone party game built around a simple dare. Listen to a sound, imitate it into the microphone, then hand the phone to the next player.</p>
+
+    <div class="case-grid">
+      <section class="case-panel">
+        <h2>Designing a round</h2>
+        <p>I directed the prototype with AI assistance. I wanted a group to play on one phone, with character selection before the first prompt and a score reveal that made it clear whose turn came next.</p>
+        <p>Players choose a host in the lobby, play the reference sound and record a take. The game compares pitch, rhythm and spectral features. Interrupted captures and silent recordings produce no score.</p>
+      </section>
+      <section class="case-panel">
+        <h2>Testing it on a phone</h2>
+        <p>A September 2026 build ran on a Galaxy A32 5G. The project audit records a successful microphone-permission and capture check. In the optional physics playground, a direct tap registered a flick and advanced the streak counter to 1 of 8.</p>
+        <p>The Unity test run also passed 19 EditMode tests and six PlayMode tests.</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="scoring-question">
+      <h2 id="scoring-question">Can the scorer hear a rising pitch?</h2>
+      <p>The reference sound was a rising chirp. Running four generated attempts against it exposed a problem with how the prototype rewards tonal similarity.</p>
+      <figure class="echo-chart">
+        <figcaption>Similarity to a rising chirp</figcaption>
+        <p>Raw score on a 0–100 scale. Higher means the scorer judged the signals more alike.</p>
+        <ol>
+          <li><span>Same rising chirp</span><span class="track" style="--score:100%" aria-hidden="true"></span><span class="score">100.0</span></li>
+          <li><span>Steady tone</span><span class="track" style="--score:81.3%" aria-hidden="true"></span><span class="score">81.3</span></li>
+          <li><span>Falling chirp</span><span class="track" style="--score:74.9%" aria-hidden="true"></span><span class="score">74.9</span></li>
+          <li><span>Continuous noise</span><span class="track" style="--score:33.6%" aria-hidden="true"></span><span class="score">33.6</span></li>
+        </ol>
+        <p class="audio-intro">Hear the two pitch directions. These short browser-generated examples illustrate the comparison. The chart uses the project's separately generated test signals.</p>
+        <div class="chirp-controls" role="group" aria-label="Illustrative sound previews">
+          <button type="button" data-chirp="rising">Play rising chirp</button>
+          <button type="button" data-chirp="falling">Play falling chirp</button>
+          <span id="chirp-status" role="status"></span>
+        </div>
+        <p class="chart-note">Figures from the EchoWorld audio-scoring report, 12 September 2026. Generated signals, desktop C# test.</p>
+      </figure>
+      <h2>Where the feedback falls short</h2>
+      <p>The steady tone scored 81.3 even though its pitch never rose. Would a player who sings one steady note score too highly? Answering that requires comparing the scorer's rankings with independent listeners' ratings of consented recordings. Human calibration remains open.</p>
+    </section>
+  </main>
+  <footer class="shell foot">
+    <span>Oubey Jelloul</span>
+    <a href="./#projects">Back to projects</a>
+  </footer>
+  <script>
+    const soundControls = document.querySelector(".chirp-controls");
+    const statusLabel = document.getElementById("chirp-status");
+    let previewContext;
+    let activeVoice;
+    let requestNumber = 0;
+
+    soundControls.addEventListener("click", async (event) => {
+      const trigger = event.target.closest("button[data-chirp]");
+      if (!trigger) return;
+      const request = ++requestNumber;
+      const direction = trigger.dataset.chirp;
+      try {
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) throw new Error("Audio unavailable");
+        previewContext ??= new Context();
+        await previewContext.resume();
+        if (request !== requestNumber) return;
+        const now = previewContext.currentTime;
+        if (activeVoice) {
+          activeVoice.volume.gain.cancelScheduledValues(now);
+          activeVoice.volume.gain.setTargetAtTime(0, now, .004);
+          activeVoice.tone.stop(now + .025);
+        }
+        const tone = previewContext.createOscillator();
+        const volume = previewContext.createGain();
+        const voice = { tone, volume };
+        activeVoice = voice;
+        const rising = direction === "rising";
+        tone.frequency.setValueAtTime(rising ? 230 : 690, now);
+        tone.frequency.exponentialRampToValueAtTime(rising ? 690 : 230, now + .6);
+        volume.gain.setValueAtTime(0, now);
+        volume.gain.linearRampToValueAtTime(.10, now + .025);
+        volume.gain.setValueAtTime(.10, now + .55);
+        volume.gain.linearRampToValueAtTime(0, now + .60);
+        tone.connect(volume);
+        volume.connect(previewContext.destination);
+        tone.onended = () => {
+          tone.disconnect();
+          volume.disconnect();
+          if (activeVoice === voice) {
+            activeVoice = undefined;
+            statusLabel.textContent = "Preview finished.";
+          }
+        };
+        tone.start(now);
+        tone.stop(now + .61);
+        statusLabel.textContent = "Playing " + direction + " chirp.";
+      } catch {
+        statusLabel.textContent = "Audio playback is unavailable in this browser.";
+      }
+    });
+  </script>
+</body>
+</html>

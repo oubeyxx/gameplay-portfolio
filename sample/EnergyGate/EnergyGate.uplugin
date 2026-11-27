@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Energy Gate",
+  "Description": "An event-driven, two-socket gameplay component for a single-player gate.",
+  "Category": "Gameplay",
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "EnergyGate", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
